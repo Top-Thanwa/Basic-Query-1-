@@ -7,7 +7,8 @@
  --แบบ Product
  SELECT p.ProductID, p.ProductName, p.UnitPrice
  FROM Products p, Categories c
- WHERE p.CategoryID=c.CategoryID AND c.CategoryName='Seafood'
+ WHERE p.CategoryID=c.CategoryID 
+	 AND c.CategoryName='Seafood'
  
 --แบบ Join
 SELECT p.ProductID, p.ProductName, p.UnitPrice
@@ -19,7 +20,8 @@ WHERE c.CategoryName='Seafood'
 --แบบ Product
 SELECT c.CompanyName, c.Country, COUNT(*) as num
 FROM Customers c, Orders o
-WHERE c.CustomerID=o.CustomerID AND YEAR(o.OrderDate) = '1997'
+WHERE c.CustomerID=o.CustomerID 
+	 AND YEAR(o.OrderDate) = '1997'
 GROUP BY c.CompanyName, c.Country
 
 --แบบ Join
@@ -44,7 +46,8 @@ FROM Products p JOIN Suppliers s ON p.SupplierID=s.SupplierID
 --แบบ Product
 SELECT e.FirstName +SPACE(3)+ e.LastName as EName, e.Title, COUNT(*) as num
 FROM Employees e, Orders o
-WHERE e.EmployeeID=o.EmployeeID AND o.OrderDate BETWEEN '1997-01-01' AND '1997-04-30'
+WHERE e.EmployeeID=o.EmployeeID 
+	 AND o.OrderDate BETWEEN '1997-01-01' AND '1997-04-30'
 GROUP BY e.FirstName, e.LastName, e.Title
 HAVING COUNT(*) > 10
 
@@ -82,8 +85,7 @@ GROUP BY s.ShipperID, s.CompanyName
 --แบบ Join
 SELECT s.ShipperID, s.CompanyName, COUNT(*) as num
 FROM Orders o JOIN Shippers s ON o.ShipVia=s.ShipperID
-WHERE 
-	(o.ShipCountry IN ('USA', 'Italy', 'UK', 'Canada')) 
+WHERE (o.ShipCountry IN ('USA', 'Italy', 'UK', 'Canada')) 
 	AND (o.OrderDate BETWEEN '1997-01-01' AND '1997-08-31')
 GROUP BY s.ShipperID, s.CompanyName
 
@@ -94,8 +96,10 @@ GROUP BY s.ShipperID, s.CompanyName
 --แบบ Product
 SELECT o.OrderDate, ROUND(SUM(od.UnitPrice * od.Quantity),2) as Total
 FROM [Order Details] od, Orders o, Shippers s
-WHERE (od.OrderID=o.OrderID AND o.ShipVia=s.ShipperID) 
-	  AND YEAR(o.OrderDate)='1996' AND o.ShipCountry IN ('UK', 'Belgium', 'Portugal')
+WHERE (od.OrderID=o.OrderID 
+	AND o.ShipVia=s.ShipperID) 
+	AND YEAR(o.OrderDate)='1996' 
+	AND o.ShipCountry IN ('UK', 'Belgium', 'Portugal')
 GROUP BY o.OrderDate
 
 --แบบ Join
@@ -139,7 +143,8 @@ GROUP BY s.ShipperID, s.CompanyName
 SELECT s.ShipperID, s.CompanyName, SUM(o.Freight) as Total
 FROM Shippers s JOIN Orders o ON s.ShipperID=o.ShipVia 
 				JOIN Employees e ON o.EmployeeID=e.EmployeeID
-WHERE e.FirstName='Nancy' AND e.LastName='Davolio'
+WHERE e.FirstName='Nancy' 
+	AND e.LastName='Davolio'
 GROUP BY s.ShipperID, s.CompanyName
 
 ---------------------------------------------------------------------------------
@@ -147,15 +152,18 @@ GROUP BY s.ShipperID, s.CompanyName
 --แบบ Product
 SELECT o.OrderID, o.OrderDate, o.CustomerID, o.ShipCountry, SUM(od.Quantity) as num
 FROM Products p, [Order Details] od, Orders o
-WHERE p.ProductID=od.ProductID AND od.OrderID=o.OrderID
-	  AND (p.ProductName='Tofu' AND YEAR(o.OrderDate)='1997')
+WHERE p.ProductID=od.ProductID 
+	AND od.OrderID=o.OrderID
+	AND (p.ProductName='Tofu' 
+	AND YEAR(o.OrderDate)='1997')
 GROUP BY o.OrderID, o.OrderDate, o.CustomerID, o.ShipCountry
 
 --แบบ Join
 SELECT o.OrderID, o.OrderDate, o.CustomerID, o.ShipCountry, SUM(od.Quantity) as num
 FROM Products p JOIN [Order Details] od ON p.ProductID=od.ProductID 
 				JOIN Orders o ON od.OrderID=o.OrderID
-WHERE p.ProductName='Tofu' AND YEAR(o.OrderDate)='1997'
+WHERE p.ProductName='Tofu' 
+	AND YEAR(o.OrderDate)='1997'
 GROUP BY o.OrderID, o.OrderDate, o.CustomerID, o.ShipCountry
 
 -----------------------------------------------------------------------------
@@ -163,8 +171,9 @@ GROUP BY o.OrderID, o.OrderDate, o.CustomerID, o.ShipCountry
 --แบบ Product
 SELECT p.ProductID, p.ProductName, ROUND(SUM(od.UnitPrice * od.Quantity),2) as Total
 FROM Products p, [Order Details] od, Orders o
-WHERE p.ProductID=od.ProductID AND od.OrderID=o.OrderID
-	  AND (o.OrderDate BETWEEN '1997-01-01' AND '1997-08-31')
+WHERE p.ProductID=od.ProductID 
+	AND od.OrderID=o.OrderID
+	AND (o.OrderDate BETWEEN '1997-01-01' AND '1997-08-31')
 GROUP BY p.ProductID, p.ProductName
 
 --แบบ Join
@@ -191,7 +200,8 @@ SELECT c.CategoryID, c.CategoryName, ROUND(SUM(od.UnitPrice * od.Quantity),2) as
 FROM Categories c JOIN Products p ON c.CategoryID=p.CategoryID 
 				  JOIN [Order Details] od ON p.ProductID=od.ProductID 
 				  JOIN Orders o ON od.OrderID=o.OrderID
-WHERE o.ShipCountry='USA' AND YEAR(o.OrderDate)='1997'
+WHERE o.ShipCountry='USA' 
+	AND YEAR(o.OrderDate)='1997'
 GROUP BY c.CategoryID, c.CategoryName 
 
 ----------------------------------------------------------------------------
@@ -205,7 +215,9 @@ FROM Employees e, Orders o, [Order Details] od, Shippers s
 WHERE (e.EmployeeID=o.EmployeeID 
 	AND o.OrderID=od.OrderID 
 	AND o.ShipVia=s.ShipperID)
-	AND (s.CompanyName='Speedy Express' AND ShipCountry='USA' AND YEAR(o.OrderDate)='1997') 
+	AND (s.CompanyName='Speedy Express' 
+	AND ShipCountry='USA' 
+	AND YEAR(o.OrderDate)='1997') 
 GROUP BY e.EmployeeID, e.FirstName, e.LastName
 
 --แบบ Join
@@ -215,7 +227,9 @@ SELECT
 FROM Employees e JOIN Orders o ON e.EmployeeID=o.EmployeeID 
 				 JOIN [Order Details] od ON o.OrderID=od.OrderID 
 				 JOIN Shippers s ON o.ShipVia=s.ShipperID
-WHERE s.CompanyName='Speedy Express' AND ShipCountry='USA' AND YEAR(o.OrderDate)='1997'
+WHERE s.CompanyName='Speedy Express' 
+	AND ShipCountry='USA' 
+	AND YEAR(o.OrderDate)='1997'
 GROUP BY e.EmployeeID, e.FirstName, e.LastName
 
 --------------------------------------------------------------------------
@@ -226,7 +240,9 @@ FROM Products p, Suppliers s, [Order Details] od, Orders o
 WHERE (p.SupplierID=s.SupplierID 
 	AND p.ProductID=od.ProductID 
 	AND od.OrderID=o.OrderID)
-	AND (s.Country='Japan' AND YEAR(o.OrderDate)='1997' AND o.ShipCountry='USA')
+	AND (s.Country='Japan' 
+	AND YEAR(o.OrderDate)='1997' 
+	AND o.ShipCountry='USA')
 GROUP BY p.ProductID, p.ProductName
 
 --แบบ Join
@@ -234,7 +250,9 @@ SELECT p.ProductID, p.ProductName, ROUND(SUM(od.Quantity * od.Quantity - (1-od.D
 FROM Products p JOIN Suppliers s ON p.SupplierID=s.SupplierID 
 				JOIN [Order Details] od ON p.ProductID=od.ProductID
 				JOIN Orders o ON od.OrderID=o.OrderID
-WHERE s.Country='Japan' AND YEAR(o.OrderDate)='1997' AND o.ShipCountry='USA'
+WHERE s.Country='Japan' 
+	AND YEAR(o.OrderDate)='1997' 
+	AND o.ShipCountry='USA'
 GROUP BY p.ProductID, p.ProductName
 
 ----------------------------------------------------------------------------
@@ -247,7 +265,8 @@ WHERE (c.CustomerID=o.CustomerID
 	AND o.OrderID=od.OrderID 
 	AND od.ProductID=p.ProductID 
 	AND p.CategoryID=ca.CategoryID)
-	AND (ca.CategoryName='Beverages' AND YEAR(o.OrderDate)='1997')
+	AND (ca.CategoryName='Beverages' 
+	AND YEAR(o.OrderDate)='1997')
 GROUP BY c.CustomerID, c.CompanyName
 ORDER BY sumTotal DESC
 
@@ -257,7 +276,8 @@ FROM Customers c JOIN Orders o ON c.CustomerID=o.CustomerID
 				 JOIN [Order Details] od ON o.OrderID=od.OrderID  
 				 JOIN Products p ON od.ProductID=p.ProductID  
 				 JOIN Categories ca ON p.CategoryID=ca.CategoryID
-WHERE ca.CategoryName='Beverages' AND YEAR(o.OrderDate)='1997'
+WHERE ca.CategoryName='Beverages' 
+	AND YEAR(o.OrderDate)='1997'
 GROUP BY c.CustomerID, c.CompanyName
 ORDER BY sumTotal DESC
 
@@ -270,7 +290,9 @@ WHERE (s.ShipperID=o.ShipVia
 	AND o.OrderID=od.OrderID 
 	AND od.ProductID=p.ProductID 
 	AND p.CategoryID=ca.CategoryID)
-	AND (ca.CategoryName='Seafood' AND o.ShipCountry='USA' AND YEAR(o.OrderDate)='1997')
+	AND (ca.CategoryName='Seafood' 
+	AND o.ShipCountry='USA' 
+	AND YEAR(o.OrderDate)='1997')
 GROUP BY s.ShipperID, s.CompanyName
 
 --แบบ Join
@@ -279,7 +301,9 @@ FROM Shippers s JOIN Orders o ON s.ShipperID=o.ShipVia
 				JOIN [Order Details] od ON o.OrderID=od.OrderID  
 				JOIN Products p ON od.ProductID=p.ProductID 
 				JOIN Categories ca ON p.CategoryID=ca.CategoryID
-WHERE ca.CategoryName='Seafood' AND o.ShipCountry='USA' AND YEAR(o.OrderDate)='1997'
+WHERE ca.CategoryName='Seafood' 
+	AND o.ShipCountry='USA' 
+	AND YEAR(o.OrderDate)='1997'
 GROUP BY s.ShipperID, s.CompanyName
 
 ---------------------------------------------------------------------------
@@ -347,3 +371,4 @@ GROUP BY p.ProductID, p.ProductName
 
 
 ---------------------------------------------------------------------------
+
